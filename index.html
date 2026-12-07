@@ -282,6 +282,8 @@ body::before{
   animation:panelIn .34s cubic-bezier(.2,.7,.2,1);
 }
 @keyframes panelIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.bfl__panel.is-closing{animation:panelOut .19s cubic-bezier(.4,0,.7,.2) forwards}
+@keyframes panelOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-4px)}}
 .bfl__lines{
   font-family:var(--serif);font-size:13px;line-height:1.9;color:var(--ink-2);
   letter-spacing:-.005em;word-break:keep-all;
@@ -1451,12 +1453,25 @@ body::before{
   /* ============================================================
      층 아코디언
      ============================================================ */
+  /* ============================================================
+     층 아코디언 — 펼칠 때와 접을 때 모두 부드럽게
+     ============================================================ */
   $$('.bfl__btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var open = btn.getAttribute('aria-expanded') === 'true';
       btn.setAttribute('aria-expanded', open ? 'false' : 'true');
       var panel = document.getElementById(btn.getAttribute('aria-controls'));
-      if (panel) panel.hidden = open;
+      if (!panel) return;
+      if (open) {
+        panel.classList.add('is-closing');
+        setTimeout(function () {
+          panel.hidden = true;
+          panel.classList.remove('is-closing');
+        }, reduce ? 0 : 190);
+      } else {
+        panel.classList.remove('is-closing');
+        panel.hidden = false;
+      }
     });
   });
 
