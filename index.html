@@ -448,6 +448,11 @@ body::before{
   display:flex;align-items:center;gap:12px;
   font-family:var(--serif);font-size:25px;letter-spacing:.14em;line-height:1.35;color:var(--ink);
 }
+.intro__name-txt{white-space:nowrap}
+.intro__hon{
+  font-size:.56em;font-weight:400;letter-spacing:.14em;color:var(--ink-2);
+  vertical-align:baseline;
+}
 .intro__name::after{content:"";display:block;width:36px;height:1px;background:var(--gold-2)}
 .intro__date{font-family:var(--serif);font-size:12px;letter-spacing:.14em;color:var(--muted)}
 
@@ -959,7 +964,7 @@ body::before{
         </div>
         <div class="intro__sign">
           <p class="intro__role">성진백화점 대표이사</p>
-          <p class="intro__name">강무혁 배상</p>
+          <p class="intro__name"><span class="intro__name-txt">강무혁 <span class="intro__hon">배상</span></span></p>
           <p class="intro__date">2026. 12.</p>
         </div>
       </div>
